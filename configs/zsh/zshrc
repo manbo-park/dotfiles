@@ -65,6 +65,13 @@ fi
 export EDITOR='vim'
 export STARSHIP_CONFIG=~/.config/starship/starship.toml
 
+## Linux Homebrew: /tmp(tmpfs)와 설치 경로가 다른 파일시스템이면 mv가 복사로 동작하며
+## SELinux 컨텍스트 설정에 실패하므로, 임시 디렉터리를 홈과 같은 파일시스템에 둔다.
+if [[ "$OSTYPE" == linux* ]] && command -v brew &>/dev/null; then
+  export HOMEBREW_TEMP="$HOME/.cache/brew-tmp"
+  [[ -d "$HOMEBREW_TEMP" ]] || mkdir -p "$HOMEBREW_TEMP"
+fi
+
 # Starship
 eval "$(starship init zsh)"
 
