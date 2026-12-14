@@ -117,15 +117,20 @@ apt_ensure() {
   run_or_dry "${sudo_cmd[@]}" apt-get install -y "$pkg"
 }
 
-# gem(Ruby) 기반 도구 설치 — tmuxinator 등 apt 패키지가 불안정한 경우
-gem_ensure() {
-  local cmd="$1" gem_name="${2:-$1}"
-  command -v "$cmd" &>/dev/null && return 0
-  if ! command -v gem &>/dev/null; then
-    die "'$cmd' 설치에 ruby/gem이 필요합니다. 'sudo apt-get install ruby-full' 로 먼저 설치하세요."
-  fi
-  log_info "'$cmd' 가 없어 gem으로 설치합니다..."
-  run_or_dry gem install --user-install "$gem_name"
+# mux(lunemis/mux) 설치 — apt 패키지가 없고 공식 install.sh는 대화형이라 릴리스 바이너리를 직접 받는다.
+mux_ensure_linux() {
+  command -v mux &>/dev/null && return 0
+  command -v curl &>/dev/null || die "'mux' 설치에 curl이 필요합니다."
+  local version="0.2.0" arch
+  case "$(uname -m)" in
+    x86_64)        arch="amd64" ;;
+    aarch64|arm64) arch="arm64" ;;
+    *) die "'mux' 가 지원하지 않는 아키텍처입니다: $(uname -m)" ;;
+  esac
+  local url="https://github.com/lunemis/mux/releases/download/v${version}/mux_${version}_linux_${arch}.tar.gz"
+  log_info "'mux' 가 없어 GitHub 릴리스에서 설치합니다..."
+  run_or_dry mkdir -p "${HOME}/.local/bin"
+  run_or_dry bash -c "set -o pipefail; curl -fsSL '${url}' | tar -xz -C \"\$HOME/.local/bin\" mux"
 }
 
 # starship 공식 설치 스크립트 (Linux apt 패키지가 배포판마다 없거나 오래됨)
@@ -174,7 +179,7 @@ check_deps_macos() {
   brew_ensure ghostty   ""                 ghostty   cask
   brew_ensure starship  ""                 starship
   brew_ensure tmux      ""                 tmux
-  brew_ensure tmuxinator ""               tmuxinator
+  brew_ensure mux       lunemis/tap        lunemis/tap/mux
   brew_ensure zsh       ""                 zsh
   brew_ensure im-select daipeihust/tap     im-select
   brew_ensure fzf       ""                 fzf
@@ -189,7 +194,7 @@ check_deps_linux() {
   apt_ensure zsh
   apt_ensure fzf
   apt_ensure node nodejs
-  gem_ensure tmuxinator
+  mux_ensure_linux
   starship_ensure_linux
   gh_ensure_linux
   zsh_plugin_ensure fzf-tab                https://github.com/Aloxaf/fzf-tab.git

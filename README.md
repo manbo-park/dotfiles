@@ -6,7 +6,7 @@ tmux·zsh·ghostty 등 프로그램 설정 파일, 개발 폰트를 한곳에서
 ## 의존성
 
 macOS와 Linux(WSL 포함)를 모두 지원합니다. `pcfg install` 실행 시 플랫폼을 자동 감지해
-macOS는 Homebrew, Linux/WSL은 apt(+ 일부 gem/git clone/공식 설치 스크립트)로 부족한 도구를
+macOS는 Homebrew, Linux/WSL은 apt(+ 일부 git clone/공식 설치 스크립트/릴리스 바이너리)로 부족한 도구를
 설치합니다.
 
 | 도구 | 용도 | macOS | Linux / WSL |
@@ -25,8 +25,9 @@ macOS는 Homebrew, Linux/WSL은 apt(+ 일부 gem/git clone/공식 설치 스크�
 - `ghostty`, `im-select`는 각각 GUI 터미널 앱 / macOS 입력소스 전환 도구라 Linux·WSL에서는
   `check_deps`가 자동 설치를 건너뜁니다. WSL에서 Ghostty를 쓰려면 Windows 호스트 쪽에
   별도로 설치하세요.
-- `tmuxinator`는 apt 패키지 대신 `gem install --user-install tmuxinator`로, `starship`은
-  공식 설치 스크립트(`https://starship.rs/install.sh`, `~/.local/bin`에 설치)로 설치합니다.
+- `mux`([lunemis/mux](https://github.com/lunemis/mux), tmux 세션 관리 TUI)는 GitHub 릴리스
+  바이너리를 `~/.local/bin`에 내려받고, `starship`은 공식 설치 스크립트
+  (`https://starship.rs/install.sh`, `~/.local/bin`에 설치)로 설치합니다.
 - `gh`는 Ubuntu 기본 저장소 버전이 오래되어(24.04 기준 2.45.0) `apt install gh` 대신 GitHub
   공식 apt 저장소(`https://cli.github.com/packages`)를 등록해 최신 버전을 설치합니다. 저장소
   등록과 설치에 `sudo` 권한이 필요합니다.
@@ -57,7 +58,6 @@ dotfiles/
 ├── configs/
 │   ├── bash/         # ssh-zsh.bash + manifest (SSH 접속 시 zsh 전환, ~/.bashrc.d를 읽는 배포판용)
 │   ├── tmux/         # tmux.conf + manifest
-│   ├── tmuxinator/   # default.yml + manifest
 │   ├── zsh/          # zshrc 등 + manifest, zshenv.local.example
 │   └── ghostty/      # config + manifest
 ├── fonts/
