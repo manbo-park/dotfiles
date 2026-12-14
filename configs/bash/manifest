@@ -1,0 +1,2 @@
+# source                destination
+ssh-zsh.bash           ~/.bashrc.d/ssh-zsh.bash

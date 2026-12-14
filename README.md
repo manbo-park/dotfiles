@@ -55,6 +55,7 @@ dotfiles/
 │   ├── plugins/      # <name>.json (마켓플레이스 정의), local/dotfiles/ (자작 스킬·훅 플러그인)
 │   └── settings/     # <key>.json (settings.json 최상위 키 = 파일명, 값 = 내용)
 ├── configs/
+│   ├── bash/         # ssh-zsh.bash + manifest (SSH 접속 시 zsh 전환, ~/.bashrc.d를 읽는 배포판용)
 │   ├── tmux/         # tmux.conf + manifest
 │   ├── tmuxinator/   # default.yml + manifest
 │   ├── zsh/          # zshrc 등 + manifest, zshenv.local.example
